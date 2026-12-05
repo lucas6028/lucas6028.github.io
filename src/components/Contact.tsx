@@ -6,8 +6,10 @@ import { styles } from "../style";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
+import useIsMobile from "../hooks/useIsMobile";
 
 const Contact = () => {
+  const isMobile = useIsMobile();
   const formRef = useRef<HTMLFormElement>(null);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -116,7 +118,7 @@ const Contact = () => {
         variants={slideIn("right", "tween", 0.2, 1)}
         className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
       >
-        <EarthCanvas />
+        <EarthCanvas isMobile={isMobile} />
       </motion.div>
     </div>
   );
