@@ -25,11 +25,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ index, title, icon }) => {
         className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
       >
         <div
-          className="bg-tertiary p-6 rounded-[20px] py-5 px-12 
-          min-h-[280px] flex justify-center items-center flex-col"
+          className="bg-tertiary rounded-[20px] xs:py-5 xs:px-12 py-4 px-3
+          xs:min-h-[280px] min-h-[150px] flex justify-center items-center flex-col"
         >
-          <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-          <h3 className="text-white text-[20px] font-bold text-center">
+          <img
+            src={icon}
+            alt={title}
+            className="xs:w-16 xs:h-16 w-12 h-12 object-contain"
+          />
+          <h3 className="text-white xs:text-[20px] text-[16px] font-bold text-center">
             {title}
           </h3>
         </div>
@@ -77,7 +81,7 @@ const About = () => {
           </div>
         </motion.div>
       </div>
-      <div className="mt-20 flex flex-wrap gap-10">
+      <div className="mt-20 grid grid-cols-2 gap-4 xs:flex xs:flex-wrap xs:gap-10">
         {services.map((service, index) => (
           <ServiceCard
             title={service.title}
