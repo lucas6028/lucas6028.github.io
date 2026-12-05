@@ -5,22 +5,25 @@ import {
   web,
   javascript,
   typescript,
-  html,
-  css,
   reactjs,
   nodejs,
   mongodb,
   git,
   daily_song,
   cg,
-  threejs,
+  fastapi,
   snake,
   ut,
   ttsh,
+  genibuilder,
   cpp,
   java,
   nextjs,
   python,
+  docker,
+  x_coach,
+  aicup_2025,
+  daily_joke,
 } from "../assets";
 
 export const navLinks = [
@@ -30,7 +33,11 @@ export const navLinks = [
   },
   {
     id: "work",
-    title: "Work",
+    title: "Experience",
+  },
+  {
+    id: "projects",
+    title: "Projects",
   },
   {
     id: "contact",
@@ -40,31 +47,27 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Web Developer",
+    title: "Computer Vision",
     icon: web,
   },
   {
-    title: "React Developer",
+    title: "AI Agents & LLMs",
     icon: mobile,
   },
   {
-    title: "Backend Developer",
+    title: "Full-Stack Web",
     icon: backend,
   },
   {
-    title: "Content Creator",
+    title: "Competitive Programming",
     icon: creator,
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
+    name: "Python",
+    icon: python,
   },
   {
     name: "JavaScript",
@@ -95,8 +98,8 @@ const technologies = [
     icon: mongodb,
   },
   {
-    name: "Three JS",
-    icon: threejs,
+    name: "FastAPI",
+    icon: fastapi,
   },
   {
     name: "git",
@@ -107,8 +110,8 @@ const technologies = [
     icon: nextjs,
   },
   {
-    name: "Python",
-    icon: python,
+    name: "Docker",
+    icon: docker,
   },
 ];
 
@@ -153,6 +156,31 @@ const experiences = [
   //   ],
   // },
   {
+    title: "AI Agent Engineer Intern",
+    company_name: "Genibuilder",
+    icon: genibuilder,
+    iconBg: "#ffffff",
+    date: "Jun 2026 - Present",
+    points: [
+      "Develop a multi-tenant SaaS for clinics, built around an AI customer-service agent.",
+      "Full-stack development (React, FastAPI, PostgreSQL): payments and e-invoicing, an internal admin console and cloud deployment.",
+      "Test the AI agent with multi-turn conversation simulations and measure inference latency across serving setups.",
+    ],
+  },
+  {
+    title: "B.S. in Computer Science",
+    company_name: "University of Taipei",
+    icon: ut,
+    iconBg: "#ffffff",
+    date: "Sep 2023 - Jun 2027 (Expected)",
+    points: [
+      "Average 93.87/100, ranked 1st of 47.",
+      "Leading a 6-person team building the department's classroom booking system; previously built the department's SSO login frontend.",
+      "Java Programming teaching assistant.",
+      "ICPC Asia Taichung Regional bronze; CPE 6/7 problems solved, rank 13 of 2,738 (top 0.5%).",
+    ],
+  },
+  {
     title: "High School",
     company_name: "Taipei Municipal Datong High School",
     icon: ttsh,
@@ -163,50 +191,52 @@ const experiences = [
       "Got a good grade in the C++ programming language.",
     ],
   },
-  {
-    title: "Banchelor",
-    company_name: "University of Taipei",
-    icon: ut,
-    iconBg: "#ffffff",
-    date: "Sep 2023 - Present",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "Tight, tight, tight! Tight! Yeah! Blue, yellow, pink. Whatever, man. Just keep bringing me that. Come on. And what did I say, man? This guy can cook! You're all right, man.",
-    name: "Tuco Salamanca",
-    designation: "Owner",
-    company: "Cantina",
-    image:
-      "https://cdnb.artstation.com/p/assets/images/images/038/225/415/large/ninyorch-tuco-tr-0021.jpg?1622525440",
-  },
-  {
-    testimonial:
-      "And a man, a man provides. And he does it even when he's not appreciated, or respected, or even loved. He simply bears up and he does it. Because he's a man",
-    name: "Gustavo Fring",
-    designation: "co-founder",
-    company: "Los Pollos Hermanos",
-    image: "https://images.news18.com/ibnlive/uploads/2021/10/gus-fring-.jpg",
-  },
-  {
-    testimonial:
-      "We got new players in town. Now we don’t know who they are or where they came from, but they possess an extremely high skill set. Albuquerque might just have a new kingpin.",
-    name: "Hank Schrader",
-    designation: "Agent",
-    company: "Drug Enforcement Administration",
-    image: "https://pyxis.nymag.com/v1/imgs/6e3/083/9e8bb81160d2aaf23e9d5b0e34e1cc881a-30-hank-breaking-bad.rsquare.w330.jpg",
-  },
 ];
 
 const projects = [
+  {
+    name: "X-Coach",
+    description:
+      "AI exercise form analysis web app. Detects form errors in 16 movements from MediaPipe pose and marks them on the video timeline, with GraphRAG-grounded LLM advice.",
+    tags: [
+      {
+        name: "MediaPipe",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "FastAPI",
+        color: "green-text-gradient",
+      },
+      {
+        name: "GraphRAG",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: x_coach,
+    source_code_link: "https://github.com/lucas6028/x-coach",
+  },
+  {
+    name: "Aortic Valve Detection",
+    description:
+      "AI CUP 2025 Fall, 3rd place. Detected aortic valves in CT slices with YOLOv8, adding back the valve-free slices the baseline ignored.",
+    tags: [
+      {
+        name: "YOLOv8",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "PyTorch",
+        color: "green-text-gradient",
+      },
+      {
+        name: "ComputerVision",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: aicup_2025,
+    source_code_link:
+      "https://github.com/lucas6028/AI_CUP_2025_Aortic_Valve_Detection",
+  },
   {
     name: "Daily Song",
     description:
@@ -227,6 +257,27 @@ const projects = [
     ],
     image: daily_song,
     source_code_link: "https://github.com/lucas6028/daily-song",
+  },
+  {
+    name: "Daily Joke",
+    description:
+      "Web app that serves a joke a day: browse by category, pull a random one and rate them. Built with Next.js and Supabase, with web push notifications.",
+    tags: [
+      {
+        name: "NextJS",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Supabase",
+        color: "green-text-gradient",
+      },
+      {
+        name: "Redis",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: daily_joke,
+    source_code_link: "https://github.com/lucas6028/daily-joke",
   },
   {
     name: "Snake Game",
@@ -272,4 +323,4 @@ const projects = [
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { services, technologies, experiences, projects };

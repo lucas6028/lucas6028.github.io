@@ -52,12 +52,13 @@ const About = () => {
             className="mt-4 text-secondary text-[17px]
             max-w-3xl leading-[30px]"
           >
-            I'm a skilled software developer with experience in TypeScript and
-            JavaScript, and expertise in frameworks like React and Node.js. I'm
-            a quick learner and collaborate closely with clients to create
-            efficient, scalable, and user-friendly solutions that solve
-            real-world problems. Let's work together to bring your ideas to
-            life!
+            I'm Hao-Ping Chen, a senior computer science student at the
+            University of Taipei, heading to National Tsing Hua University for
+            my master's in fall 2027. I'm most interested in computer vision. My
+            project X-Coach analyzes exercise form from video and became my
+            first paper, at TANET 2026. I also intern at Genibuilder, working on
+            an AI customer-service product, and I lead a student team building
+            my department's classroom booking system.
           </motion.p>
         </div>
         <motion.div

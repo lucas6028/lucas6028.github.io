@@ -22,8 +22,8 @@ const Hero = () => {
             Hi, I'm <span className="text-[#acfffc]">Hao-Ping</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I'm a student studying Computer Science <br />
-            at the University of Taipei
+            I'm a CS student at the University of Taipei, <br />
+            heading to NTHU
           </p>
         </div>
       </div>

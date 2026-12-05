@@ -8,7 +8,7 @@ import menu from "./menu.svg";
 import close from "./close.svg";
 
 import css from "./tech/css.png";
-// import docker from "./tech/docker.png";
+import docker from "./tech/docker.png";
 // import figma from "./tech/figma.png";
 import git from "./tech/git.png";
 import html from "./tech/html.png";
@@ -19,7 +19,7 @@ import reactjs from "./tech/reactjs.png";
 // import redux from "./tech/redux.png";
 // import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
-import threejs from "./tech/threejs.svg";
+import fastapi from "./tech/fastapi.svg";
 import cpp from "./tech/cpp.png";
 import java from "./tech/java.png";
 import nextjs from "./tech/nextjs.svg";
@@ -29,8 +29,9 @@ import python from "./tech/python.png";
 // import shopify from "./company/shopify.png";
 // import starbucks from "./company/starbucks.png";
 // import tesla from "./company/tesla.png";
-import ut from "./company/ut.jpg";
+import ut from "./company/ut.png";
 import ttsh from "./company/ttsh.png";
+import genibuilder from "./company/genibuilder.png";
 
 // import carrent from "./carrent.png";
 // import jobit from "./jobit.png";
@@ -38,6 +39,9 @@ import ttsh from "./company/ttsh.png";
 import daily_song from "./daily_song.png";
 import snake from "./snake.png";
 import cg from "./computer_graphics.png";
+import x_coach from "./projects/x_coach.webp";
+import aicup_2025 from "./projects/aicup_2025.webp";
+import daily_joke from "./projects/daily_joke.webp";
 
 export {
   logo,
@@ -56,14 +60,19 @@ export {
   nodejs,
   reactjs,
   typescript,
-  threejs,
+  fastapi,
   cpp,
   java,
   nextjs,
   python,
+  docker,
   ut,
   ttsh,
+  genibuilder,
   daily_song,
   snake,
   cg,
+  x_coach,
+  aicup_2025,
+  daily_joke,
 };
