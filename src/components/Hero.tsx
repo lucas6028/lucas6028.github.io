@@ -22,12 +22,13 @@ const Hero = () => {
             Hi, I'm <span className="text-[#acfffc]">Hao-Ping</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I'm a CS student at the University of Taipei, <br />
+            I'm a CS student at the University of Taipei,{" "}
+            <br className="hidden sm:block" />
             heading to NTHU
           </p>
         </div>
       </div>
-      {!isMobile && <ComputersCanvas />}
+      <ComputersCanvas isMobile={isMobile} />
       <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
         <a href="#about">
           <div
