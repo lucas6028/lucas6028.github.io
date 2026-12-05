@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 
 import { styles } from "../style";
 import { ComputersCanvas } from "./canvas";
+import useIsMobile from "../hooks/useIsMobile";
 
 const Hero = () => {
+  const isMobile = useIsMobile();
+
   return (
     <section className="relative w-full h-screen mx-auto">
       <div
@@ -24,7 +27,7 @@ const Hero = () => {
           </p>
         </div>
       </div>
-      <ComputersCanvas />
+      {!isMobile && <ComputersCanvas />}
       <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
         <a href="#about">
           <div
