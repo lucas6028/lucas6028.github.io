@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { styles } from "../style";
 import { ComputersCanvas } from "./canvas";
 import useIsMobile from "../hooks/useIsMobile";
+import desktopPc from "../assets/desktop_pc.webp";
 
 const Hero = () => {
   const isMobile = useIsMobile();
@@ -28,7 +29,16 @@ const Hero = () => {
           </p>
         </div>
       </div>
-      <ComputersCanvas isMobile={isMobile} />
+      {isMobile ? (
+        <img
+          src={desktopPc}
+          alt=""
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 top-[340px] w-[88%] max-w-[480px] pointer-events-none select-none"
+        />
+      ) : (
+        <ComputersCanvas />
+      )}
       <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
         <a href="#about">
           <div

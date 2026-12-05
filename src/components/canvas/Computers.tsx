@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
-const Computers = ({ isMobile }: { isMobile: boolean }) => {
+const Computers = () => {
   const computer = useGLTF("./desktop_pc/scene.glb");
 
   return (
@@ -25,17 +25,18 @@ const Computers = ({ isMobile }: { isMobile: boolean }) => {
       <pointLight position={[0, 0, 0]} intensity={1} />
       <primitive
         object={computer.scene}
-        scale={isMobile ? 0.32 : 0.75}
-        position={isMobile ? [0, -2.3, -0.3] : [0, -3.25, -1.5]}
+        scale={0.75}
+        position={[0, -3.25, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>
   );
 };
 
-// On phones the model is drawn smaller and cannot be dragged, so a swipe
-// over it scrolls the page instead of rotating the computer.
-const ComputersCanvas = ({ isMobile = false }: { isMobile?: boolean }) => {
+// Desktop-only: phones get a still image of this model instead (see Hero),
+// so they skip the 1.4 MB download and the drag-to-rotate that would
+// fight with scrolling.
+const ComputersCanvas = () => {
   return (
     <Canvas
       frameloop="demand"
@@ -46,12 +47,11 @@ const ComputersCanvas = ({ isMobile = false }: { isMobile?: boolean }) => {
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
-          enabled={!isMobile}
           enableZoom={false}
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
-        <Computers isMobile={isMobile} />
+        <Computers />
       </Suspense>
       <Preload all />
     </Canvas>
