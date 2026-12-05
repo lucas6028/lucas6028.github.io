@@ -1,6 +1,6 @@
 import {
   EarthCanvas,
-  BallCanvas,
+  BallView,
   ComputersCanvas,
   StarsCanvas,
 } from "./canvas";
@@ -21,7 +21,7 @@ export {
   Works,
   Contact,
   EarthCanvas,
-  BallCanvas,
+  BallView,
   ComputersCanvas,
   StarsCanvas,
 };

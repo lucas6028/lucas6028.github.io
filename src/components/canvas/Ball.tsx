@@ -1,11 +1,11 @@
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useState } from "react";
 import {
   Decal,
   Float,
   OrbitControls,
-  Preload,
+  PerspectiveCamera,
   useTexture,
+  View,
 } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
@@ -48,26 +48,31 @@ const Ball = (props: BallProps) => {
   );
 };
 
-// Define the props for the BallCanvas component
-interface BallCanvasProps {
+interface BallViewProps {
   icon: string;
+  interactive: boolean;
+  className: string;
 }
 
-// BallCanvas component that sets up the 3D canvas and renders the Ball component
-const BallCanvas = ({ icon }: BallCanvasProps) => {
+// One ball drawn into the shared tech canvas (see Tech.tsx). All balls share
+// a single WebGL context, so phones can show every ball in 3D.
+const BallView = ({ icon, interactive, className }: BallViewProps) => {
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+
   return (
-    <Canvas frameloop="demand" gl={{ preserveDrawingBuffer: true }}>
-      <Suspense fallback={<CanvasLoader />}>
-        {" "}
-        {/* Suspense for lazy loading */}
-        <OrbitControls enableZoom={false} />{" "}
-        {/* Orbit controls for rotating the view */}
-        <Ball imgUrl={icon} />{" "}
-        {/* Render the Ball component with the provided icon */}
-      </Suspense>
-      <Preload all /> {/* Preload all assets */}
-    </Canvas>
+    <div ref={setEl} className={className}>
+      <View className="w-full h-full">
+        <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={75} />
+        <Suspense fallback={<CanvasLoader />}>
+          {/* Drag to rotate on desktop only; on phones a swipe scrolls. */}
+          {interactive && el && (
+            <OrbitControls enableZoom={false} domElement={el} />
+          )}
+          <Ball imgUrl={icon} />
+        </Suspense>
+      </View>
+    </div>
   );
 };
 
-export default BallCanvas;
+export default BallView;

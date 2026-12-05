@@ -1,35 +1,37 @@
-import { BallCanvas } from "./canvas";
+import { useRef } from "react";
+import { Canvas } from "@react-three/fiber";
+import { View } from "@react-three/drei";
+
+import { BallView } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constant";
 import useIsMobile from "../hooks/useIsMobile";
 
 const Tech = () => {
-  // One WebGL context per ball: phones cap the number of live contexts,
-  // so render plain icons there instead.
   const isMobile = useIsMobile();
+  const containerRef = useRef<HTMLDivElement>(null!);
 
   return (
-    <div className="flex flex-row flex-wrap justify-center sm:gap-10 gap-6">
-      {technologies.map((tech) =>
-        isMobile ? (
-          <div
+    <div ref={containerRef} className="relative">
+      <div className="flex flex-row flex-wrap justify-center sm:gap-10 gap-6">
+        {technologies.map((tech) => (
+          <BallView
             key={tech.name}
-            className="w-20 h-20 rounded-full bg-[#fff8eb] flex items-center justify-center shadow-card"
-          >
-            <img
-              src={tech.icon}
-              alt={tech.name}
-              title={tech.name}
-              loading="lazy"
-              className="w-12 h-12 object-contain"
-            />
-          </div>
-        ) : (
-          <div key={tech.name} className="w-28 h-28">
-            <BallCanvas icon={tech.icon} />
-          </div>
-        ),
-      )}
+            icon={tech.icon}
+            interactive={!isMobile}
+            className={isMobile ? "w-20 h-20" : "w-28 h-28"}
+          />
+        ))}
+      </div>
+      {/* One canvas behind all the balls: a single WebGL context instead of
+          one per ball, which phones (especially iPhone Safari) cannot afford. */}
+      <Canvas
+        frameloop="demand"
+        eventSource={containerRef}
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+      >
+        <View.Port />
+      </Canvas>
     </div>
   );
 };
